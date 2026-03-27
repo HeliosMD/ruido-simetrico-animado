@@ -1,0 +1,70 @@
+<!--Helios Martinez Dominguez (L) Copyleft 2024-->
+<!--Title: "Ruido Simetrico Animado".-->
+<!--Technic: JavaScript & Processing over Web Browser.-->
+<!--Year: 2024.-->
+
+
+<head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body bgcolor="#101010" text="#FFFFFF" link="#777777" vlink="#777777">
+<center><br/><br/>
+<script>
+    var sw = screen.width - 15;
+    var sh = screen.height - 250;
+    var cx = sw / 2;
+    var cy = sh / 2;
+    var pro = screen.width/screen.height;
+    if(pro>1){
+    	// Landscape
+        var f=sh;
+    }
+    else{
+    	// Portrait
+        var f=sw;
+    }
+</script>
+<div class="content"><div class="graphic">
+<script type="application/processing">
+int n=f;
+
+void setup()
+{
+
+	size(n,n);
+	background(16);
+	//stroke(255);
+	noCursor();
+	//noLoop();
+}
+
+void draw()
+{
+
+	background(16);
+	for(int i=0; i<n/2; i+=1)
+	{
+		for(int j=0; j<n/2; j++)
+		{
+			v=round(random(0,255));
+			stroke(v);
+			point(j,i);
+			point(n-j,n-i);
+			point(n-j,i);
+			point(j,n-i);
+		}
+	}
+}
+
+void onMousedown()
+{
+	background(16);
+}
+
+</script>
+
+<canvas style="image-rendering: -moz-crisp-edges ! important;" id="__processing0" tabindex="0" width=sw height=sh >
+</canvas>
+
+</div>
+</div>
+</center>
+<script src="processing.js" type="text/javascript"></script>
